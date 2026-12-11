@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102352-37A1-GabrielQuiversOfGradedTruncations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be any algebraically closed field, and let $A_\\bullet$ and $B_\\bullet$ be any two locally finite standard graded $k$-algebras. If $A$ and $B$ are isomorphic as $k$-algebras after forgetting the gradings, must the finite-dimensional algebras $A/(A_+)^2$ and $B/(B_+)^2$ have isomorphic Gabriel quivers?",
+          "title": "Does ungraded isomorphism preserve the Gabriel quivers of graded truncations?",
+          "value": "This question asks whether the ungraded algebra determines the vertices and directed arrow multiplicities of the Gabriel quiver of its truncation to degrees zero and one."
+        },
+        "zh": {
+          "statement": "设 $k$ 为任意代数闭域，$A_\\bullet$ 和 $B_\\bullet$ 为任意两个局部有限的标准分次 $k$-代数。若遗忘分次后 $A$ 与 $B$ 作为 $k$-代数同构，有限维代数 $A/(A_+)^2$ 与 $B/(B_+)^2$ 的 Gabriel 箭图是否必定同构？",
+          "title": "遗忘分次后的代数同构是否保持分次截断的 Gabriel 箭图？",
+          "value": "本问题考察遗忘分次后的代数是否决定零次和一次截断代数的 Gabriel 箭图顶点及各有序顶点之间的箭数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "Section Six, Question Six dot Five, printed page ten and PDF page ten.",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg posed this question in the first arXiv version of Isomorphisms of graded semiconnected algebras.",
+        "revision": "d424e64a5734b35f3a617e45e1ce7230b4f0934b",
+        "sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c"
+      },
+      "state": "preparing",
+      "target_digest": "4f3c8466f800fd3ff595bf2d1c7591d22a4c36c4dfc968e6407d5755d80b923a"
+    }
+  }
 }
