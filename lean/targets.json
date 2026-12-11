@@ -24,6 +24,30 @@
           "value": "本问题考察遗忘分次后的代数是否决定零次和一次截断代数的 Gabriel 箭图顶点及各有序顶点之间的箭数。"
         }
       },
+      "review": {
+        "boundary_cases": "Standard generation forces negative components to vanish. The degree one pieces may vanish, the two algebras or gradings can coincide, and the count includes loops, parallel arrows and empty vertex sets when applicable.",
+        "correspondence": {
+          "conclusion": "The conclusion asks for a bijection on vertex representatives of the two finite dimensional quotients that preserves the arrow multiplicity for every ordered pair, including equal vertices.",
+          "correspondence": "Surjective maps with the specified kernels present the square quotients. Primitive idempotent equivalence classes represent simple left modules. The difference of radical corner dimensions computes their first extension dimensions over the algebraically closed field.",
+          "definitions": "The integer grading and the standard and local finiteness conditions follow Definition One dot One. Remark Two dot One identifies the square of the positive ideal with the direct sum of all components in degree two and above.",
+          "hypotheses": "The Lean antecedents use the same algebraically closed field, generation in degrees zero and one, finite dimension in each degree and existence of an ungraded algebra isomorphism. The explicit nonnegative condition follows from standard generation.",
+          "reviewer": "site-review-5ceaZ5DaoAVNMcF_UBWnu-wh_heWl3lLFIOQt-Bx_eA",
+          "scope": "The proposition is the affirmative reading of the original open question for arbitrary inputs in the base Lean universe. The source supplies the general question with no semisimplicity hypothesis on the degree zero pieces.",
+          "source_statement": "Dramburg asks in Question Six dot Five of the first version whether an isomorphism after forgetting two locally finite standard gradings over a shared algebraically closed field forces the Gabriel quivers of their positive ideal square quotients to be isomorphic."
+        },
+        "dependencies": "The statement imports Mathlib. Its mathematical correspondence uses the square ideal identity in Remark Two dot One, the first isomorphism theorem and the projective cover and radical layer descriptions of the Gabriel quiver.",
+        "domains": "The field has arbitrary characteristic. Both rings are associative unital algebras over the same field and may be noncommutative. The two internal gradings have integer indices. The carriers in the Lean registry are in Type zero.",
+        "evidence": {
+          "audit_sha256": "57438828e873c75a084e4c8e68059530a79edb8d501bb0cc92ea8232d5bd0e10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da7522fe736462b89aa2155033e28f1eec23fd76e2c3df51477abea28f0dad1b"
+        },
+        "nonvacuity": "The ordinary grading of a polynomial algebra over an algebraically closed field gives valid inputs. The algebra can be compared with itself, and the canonical square quotient maps supply instances of the universally quantified quotient presentations.",
+        "preparer": "site-publication-d424e64a5734b35f3a617e45e1ce7230b4f0934b",
+        "reviewer": "site-review-5ceaZ5DaoAVNMcF_UBWnu-wh_heWl3lLFIOQt-Bx_eA",
+        "source_sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c",
+        "target_digest": "4f3c8466f800fd3ff595bf2d1c7591d22a4c36c4dfc968e6407d5755d80b923a"
+      },
       "source": {
         "authors": [
           "Darius Dramburg"
@@ -34,7 +58,7 @@
         "revision": "d424e64a5734b35f3a617e45e1ce7230b4f0934b",
         "sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f3c8466f800fd3ff595bf2d1c7591d22a4c36c4dfc968e6407d5755d80b923a"
     }
   }
