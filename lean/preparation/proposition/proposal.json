@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be any algebraically closed field, and let $A_\\bullet$ and $B_\\bullet$ be any two locally finite standard graded $k$-algebras.",
+      "id": "common-field-and-int-grading",
+      "lean_fragment": "  ∀ (k : Type) [Field k] [IsAlgClosed k]\n    (A B : Type) [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (gA : ℤ → Submodule k A) (gB : ℤ → Submodule k B)\n    [GradedAlgebra gA] [GradedAlgebra gB],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gradings are indexed by $\\mathbb Z$. Standard graded means that $A$ is generated as a $k$-algebra by $A_0\\cup A_1$, and likewise for $B$. This implies that the negative graded pieces vanish.",
+      "id": "standard-grading",
+      "lean_fragment": "    (∀ i < 0, gA i = ⊥) →\n    (∀ i < 0, gB i = ⊥) →\n    Algebra.adjoin k ((gA 0 : Set A) ∪ (gA 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((gB 0 : Set B) ∪ (gB 1 : Set B)) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local finiteness means that $\\dim_k A_i$ and $\\dim_k B_i$ are finite for every $i\\in\\mathbb Z$.",
+      "id": "local-finiteness",
+      "lean_fragment": "    (∀ i, Module.Finite k (gA i)) →\n    (∀ i, Module.Finite k (gB i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $A$ and $B$ are isomorphic as $k$-algebras after forgetting the gradings,",
+      "id": "ungraded-isomorphism",
+      "lean_fragment": "    (∀ i, Module.Finite k (gA i)) →\n    (∀ i, Module.Finite k (gB i)) →\n    Nonempty (A ≃ₐ[k] B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive-degree ideals are $A_+=\\bigoplus_{i>0} A_i$ and $B_+=\\bigoplus_{i>0} B_i$. Their squares are the sums of the pieces in degrees at least two.",
+      "id": "squared-positive-ideal-quotients",
+      "lean_fragment": "    ∀ (C D : Type) [Ring C] [Ring D] [Algebra k C] [Algebra k D]\n      (qA : A →ₐ[k] C) (qB : B →ₐ[k] D),\n      Function.Surjective qA →\n      Function.Surjective qB →\n      LinearMap.ker qA.toLinearMap = (⨆ i : {i : ℤ // 2 ≤ i}, gA i.val) →\n      LinearMap.ker qB.toLinearMap = (⨆ i : {i : ℤ // 2 ≤ i}, gB i.val) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite-dimensional $k$-algebra $R$, the vertices of its Gabriel quiver are the isomorphism classes of simple left $R$-modules.",
+      "id": "simple-vertex-classes",
+      "lean_fragment": "    let primitive (R : Type) [Ring R] (e : R) : Prop :=\n      e ≠ 0 ∧ e * e = e ∧\n        ∀ p q : R, p * p = p → q * q = q → p * q = 0 → q * p = 0 →\n          e = p + q → p = 0 ∨ q = 0\n    let equivalent (R : Type) [Ring R] (e f : R) : Prop :=\n      ∃ x y : R, x = e * x * f ∧ y = f * y * e ∧ x * y = e ∧ y * x = f\n    let representatives (R : Type) [Ring R] (n : ℕ) (e : Fin n → R) : Prop :=\n      (∀ i, primitive R (e i)) ∧\n        ∀ f : R, primitive R f → ∃! i : Fin n, equivalent R f (e i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of arrows from the class of $S$ to the class of $T$ is $\\dim_k\\operatorname{Ext}^1_R(S,T)$.",
+      "id": "directed-arrow-multiplicities",
+      "lean_fragment": "    let radical (R : Type) [Ring R] : Ideal R :=\n      sInf {L : Ideal R | IsCoatom L}\n    let arrowCount (R : Type) [Ring R] [Algebra k R] (source target : R) : ℕ :=\n      Module.finrank k (Submodule.span k\n        {x : R | ∃ r : R, r ∈ radical R ∧ x = target * r * source}) -\n      Module.finrank k (Submodule.span k\n        {x : R | ∃ r s : R, r ∈ radical R ∧ s ∈ radical R ∧\n          x = target * (r * s) * source})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must the finite-dimensional algebras $A/(A_+)^2$ and $B/(B_+)^2$ have isomorphic Gabriel quivers?",
+      "id": "gabriel-quiver-isomorphism",
+      "lean_fragment": "      ∃ (m n : ℕ) (e : Fin m → C) (f : Fin n → D) (σ : Fin m ≃ Fin n),\n        representatives C m e ∧ representatives D n f ∧\n          ∀ i j : Fin m, arrowCount C (e i) (e j) = arrowCount D (f (σ i)) (f (σ j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d424e64a5734b35f3a617e45e1ce7230b4f0934b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the two finite dimensional quotients after an isomorphism of the original algebras that forgets the gradings. It uses one vertex for each simple left module class and requires a bijection preserving all directed arrow counts, including loops.",
+      "credit": "Darius Dramburg posed Question Six dot Five in the first arXiv version of Isomorphisms of graded semiconnected algebras, posted in September 2026.",
+      "motivation": "Standard locally finite gradings can fail to be isomorphic when the degree zero algebra is allowed to have a radical. The Gabriel quiver of the quotient by the square of the positive degree ideal records which simple modules are linked by first extensions and how many arrows join them.",
+      "statement": "Let $k$ be any algebraically closed field, and let $A_\\bullet$ and $B_\\bullet$ be any two locally finite standard graded $k$-algebras. If $A$ and $B$ are isomorphic as $k$-algebras after forgetting the gradings, must the finite-dimensional algebras $A/(A_+)^2$ and $B/(B_+)^2$ have isomorphic Gabriel quivers?",
+      "title": "Does ungraded isomorphism preserve the Gabriel quivers of graded truncations?"
+    },
+    "zh": {
+      "contribution": "形式化在原代数遗忘分次后同构的前提下，比较各自的有限维截断。它以单左模的同构类为顶点，并要求顶点双射保持每对有序顶点之间的箭数，包括自环。",
+      "credit": "Darius Dramburg 在二〇二六年九月公开的《分次半连通代数的同构》第一版预印本第六节提出问题六点五。",
+      "motivation": "允许零次代数具有根基时，局部有限的标准分次可能彼此不同构。对正次理想的平方取商后，Gabriel 箭图记录哪些单左模之间有一阶扩张以及相应的箭数。",
+      "statement": "设 $k$ 为任意代数闭域，$A_\\bullet$ 和 $B_\\bullet$ 为任意两个局部有限的标准分次 $k$-代数。若遗忘分次后 $A$ 与 $B$ 作为 $k$-代数同构，有限维代数 $A/(A_+)^2$ 与 $B/(B_+)^2$ 的 Gabriel 箭图是否必定同构？",
+      "title": "遗忘分次后的代数同构是否保持分次截断的 Gabriel 箭图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102352-37A1-GabrielQuiversOfGradedTruncations",
+  "review_scope": {
+    "boundary_cases": "Standard generation forces negative components to vanish. The degree one pieces may vanish, the two algebras or gradings can coincide, and the count includes loops, parallel arrows and empty vertex sets when applicable.",
+    "correspondence": {
+      "conclusion": "The conclusion asks for a bijection on vertex representatives of the two finite dimensional quotients that preserves the arrow multiplicity for every ordered pair, including equal vertices.",
+      "correspondence": "Surjective maps with the specified kernels present the square quotients. Primitive idempotent equivalence classes represent simple left modules. The difference of radical corner dimensions computes their first extension dimensions over the algebraically closed field.",
+      "definitions": "The integer grading and the standard and local finiteness conditions follow Definition One dot One. Remark Two dot One identifies the square of the positive ideal with the direct sum of all components in degree two and above.",
+      "hypotheses": "The Lean antecedents use the same algebraically closed field, generation in degrees zero and one, finite dimension in each degree and existence of an ungraded algebra isomorphism. The explicit nonnegative condition follows from standard generation.",
+      "reviewer": "site-review-5ceaZ5DaoAVNMcF_UBWnu-wh_heWl3lLFIOQt-Bx_eA",
+      "scope": "The proposition is the affirmative reading of the original open question for arbitrary inputs in the base Lean universe. The source supplies the general question with no semisimplicity hypothesis on the degree zero pieces.",
+      "source_statement": "Dramburg asks in Question Six dot Five of the first version whether an isomorphism after forgetting two locally finite standard gradings over a shared algebraically closed field forces the Gabriel quivers of their positive ideal square quotients to be isomorphic."
+    },
+    "dependencies": "The statement imports Mathlib. Its mathematical correspondence uses the square ideal identity in Remark Two dot One, the first isomorphism theorem and the projective cover and radical layer descriptions of the Gabriel quiver.",
+    "domains": "The field has arbitrary characteristic. Both rings are associative unital algebras over the same field and may be noncommutative. The two internal gradings have integer indices. The carriers in the Lean registry are in Type zero.",
+    "nonvacuity": "The ordinary grading of a polynomial algebra over an algebraically closed field gives valid inputs. The algebra can be compared with itself, and the canonical square quotient maps supply instances of the universally quantified quotient presentations.",
+    "preparer": "site-publication-d424e64a5734b35f3a617e45e1ce7230b4f0934b",
+    "reviewer": "site-review-5ceaZ5DaoAVNMcF_UBWnu-wh_heWl3lLFIOQt-Bx_eA",
+    "source_sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c",
+    "target_digest": "4f3c8466f800fd3ff595bf2d1c7591d22a4c36c4dfc968e6407d5755d80b923a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darius Dramburg"
+    ],
+    "locator": "Section Six, Question Six dot Five, printed page ten and PDF page ten.",
+    "path": "README.md",
+    "prior_credit": "Darius Dramburg posed this question in the first arXiv version of Isomorphisms of graded semiconnected algebras.",
+    "revision": "d424e64a5734b35f3a617e45e1ce7230b4f0934b",
+    "sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c"
+  },
+  "source_digest": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c",
+  "sources": {
+    "README.md": {
+      "sha256": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type) [Field k] [IsAlgClosed k]\n    (A B : Type) [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (gA : ℤ → Submodule k A) (gB : ℤ → Submodule k B)\n    [GradedAlgebra gA] [GradedAlgebra gB],\n    (∀ i < 0, gA i = ⊥) →\n    (∀ i < 0, gB i = ⊥) →\n    Algebra.adjoin k ((gA 0 : Set A) ∪ (gA 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((gB 0 : Set B) ∪ (gB 1 : Set B)) = ⊤ →\n    (∀ i, Module.Finite k (gA i)) →\n    (∀ i, Module.Finite k (gB i)) →\n    Nonempty (A ≃ₐ[k] B) →\n    let primitive (R : Type) [Ring R] (e : R) : Prop :=\n      e ≠ 0 ∧ e * e = e ∧\n        ∀ p q : R, p * p = p → q * q = q → p * q = 0 → q * p = 0 →\n          e = p + q → p = 0 ∨ q = 0\n    let equivalent (R : Type) [Ring R] (e f : R) : Prop :=\n      ∃ x y : R, x = e * x * f ∧ y = f * y * e ∧ x * y = e ∧ y * x = f\n    let representatives (R : Type) [Ring R] (n : ℕ) (e : Fin n → R) : Prop :=\n      (∀ i, primitive R (e i)) ∧\n        ∀ f : R, primitive R f → ∃! i : Fin n, equivalent R f (e i)\n    let radical (R : Type) [Ring R] : Ideal R :=\n      sInf {L : Ideal R | IsCoatom L}\n    let arrowCount (R : Type) [Ring R] [Algebra k R] (source target : R) : ℕ :=\n      Module.finrank k (Submodule.span k\n        {x : R | ∃ r : R, r ∈ radical R ∧ x = target * r * source}) -\n      Module.finrank k (Submodule.span k\n        {x : R | ∃ r s : R, r ∈ radical R ∧ s ∈ radical R ∧\n          x = target * (r * s) * source})\n    ∀ (C D : Type) [Ring C] [Ring D] [Algebra k C] [Algebra k D]\n      (qA : A →ₐ[k] C) (qB : B →ₐ[k] D),\n      Function.Surjective qA →\n      Function.Surjective qB →\n      LinearMap.ker qA.toLinearMap = (⨆ i : {i : ℤ // 2 ≤ i}, gA i.val) →\n      LinearMap.ker qB.toLinearMap = (⨆ i : {i : ℤ // 2 ≤ i}, gB i.val) →\n      ∃ (m n : ℕ) (e : Fin m → C) (f : Fin n → D) (σ : Fin m ≃ Fin n),\n        representatives C m e ∧ representatives D n f ∧\n          ∀ i j : Fin m, arrowCount C (e i) (e j) = arrowCount D (f (σ i)) (f (σ j))\n",
+    "state": "preparing",
+    "target_digest": "4f3c8466f800fd3ff595bf2d1c7591d22a4c36c4dfc968e6407d5755d80b923a"
+  },
+  "target_id": "proposition"
+}

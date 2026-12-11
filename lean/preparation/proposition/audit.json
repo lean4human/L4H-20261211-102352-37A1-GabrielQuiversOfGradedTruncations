@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field characteristic is unrestricted, and the two algebra carriers or the two gradings may coincide.",
+      "clause": "common-field-and-int-grading",
+      "conclusion": "The shared field and the two specified gradings determine the inputs whose truncations will be compared.",
+      "definitions": "GradedAlgebra on integer-indexed submodules expresses an internal direct sum compatible with multiplication and with the unit in degree zero.",
+      "dependencies": "This correspondence uses the Mathlib definitions of a field, an algebra, and an internally graded algebra.",
+      "hypotheses": "Each algebra is unital and associative and can be noncommutative. The field supplies the scalar algebra structure on both rings.",
+      "nonvacuity": "An algebraically closed field with the trivial grading on itself gives a concrete instance of the quantified inputs.",
+      "quantifiers": "The quantifiers choose an arbitrary algebraically closed field and two arbitrary algebras over that same field, then choose a grading on each algebra.",
+      "scope_and_credit": "The common field and graded inputs come from Dramburg’s Question Six dot Five, with the integer indexing fixed in the introduction and Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one can be zero, and each degree zero algebra may have a nonzero Jacobson radical.",
+      "clause": "standard-grading",
+      "conclusion": "The two generation conditions implement the standardness assumption used in Question Six dot Five and give the usual positive-degree filtration.",
+      "definitions": "Algebra.adjoin being the top subalgebra expresses generation by the union of the degree zero and degree one components as an algebra over the common field.",
+      "dependencies": "The implication to nonnegativity uses closure of the sum of the nonnegative pieces under addition, multiplication and scalars.",
+      "hypotheses": "Nonnegativity is stated explicitly in Lean and follows from standard generation because products of elements of degrees zero and one have nonnegative degree.",
+      "nonvacuity": "The ordinary polynomial grading satisfies the generation condition. An algebra concentrated in degree zero also satisfies it.",
+      "quantifiers": "For each of the two gradings, every negative component is zero and the degree zero and degree one components generate the corresponding algebra.",
+      "scope_and_credit": "Definition One dot One and Remark Two dot One supply these grading facts. The surrounding text of Question Six dot Five expressly drops semiconnectedness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero homogeneous component is finite dimensional. The entire algebra may still be infinite dimensional.",
+      "clause": "local-finiteness",
+      "conclusion": "The hypothesis ensures that the degree zero and degree one pieces together have finite dimension, as required for the quotient Gabriel quivers.",
+      "definitions": "Module.Finite for a vector space over the given field expresses finite dimension of that homogeneous component.",
+      "dependencies": "The ordinary equivalence of finite generation and finite dimension for vector spaces identifies the Lean condition with the source definition.",
+      "hypotheses": "Local finiteness applies to each homogeneous component of each graded algebra, including degree zero and degree one.",
+      "nonvacuity": "The ordinary polynomial algebra over an algebraically closed field has a one-dimensional piece in each nonnegative degree and gives an infinite-dimensional example.",
+      "quantifiers": "The two universal quantifiers check every integer index independently for the two specified gradings.",
+      "scope_and_credit": "The per-degree dimension condition is Dramburg’s Definition One dot One and is retained in Question Six dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis allows different gradings on a single algebra. Its identity map gives an ungraded isomorphism in that case.",
+      "clause": "ungraded-isomorphism",
+      "conclusion": "The conclusion concerns the two Gabriel quivers and asks for existence of a quiver isomorphism under this ungraded antecedent.",
+      "definitions": "Nonempty of the algebra equivalence type denotes existence of a bijective unital algebra homomorphism over the shared field.",
+      "dependencies": "The Mathlib algebra equivalence type records algebra operations and the scalar structure independently of the graded instances.",
+      "hypotheses": "The isomorphism is an antecedent and neither the map nor its inverse has any condition relating the two homogeneous decompositions.",
+      "nonvacuity": "Taking the same algebra and grading twice witnesses satisfiability, since the identity is an algebra equivalence.",
+      "quantifiers": "For every pair of graded inputs satisfying the preceding conditions, the implication asks only that an algebra isomorphism exists on the underlying carriers.",
+      "scope_and_credit": "Question Six dot Five states this implication. The graded isomorphism conclusion in Theorem One dot Two is proved under semiconnectedness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the degree one component vanishes, the quotient is concentrated in degree zero. The kernel can be zero, in which case a quotient presentation is an isomorphism.",
+      "clause": "squared-positive-ideal-quotients",
+      "conclusion": "The first isomorphism theorem identifies each codomain with the square quotient. Its underlying vector space is the sum of the degree zero and degree one pieces and hence is finite dimensional.",
+      "definitions": "The supremum of the internal submodules in degrees at least two is their direct sum. Remark Two dot One identifies it with the square of the positive-degree ideal.",
+      "dependencies": "This encoding uses the graded ideal identity in Remark Two dot One, the first isomorphism theorem and invariance of Gabriel quivers under algebra isomorphism.",
+      "hypotheses": "Surjectivity and the specified linear kernel make each codomain a presentation of the corresponding quotient as an algebra.",
+      "nonvacuity": "The ordinary quotient maps by the two-sided squares of the positive ideals always give admissible presentations satisfying the stated kernels.",
+      "quantifiers": "The target quantifies over both algebra quotient presentations, each with its own surjective algebra map from the appropriate source algebra.",
+      "scope_and_credit": "The quotient on each side uses its own positive-degree ideal. Both finite-dimensional quotients are exactly the pair of algebras named by Dramburg.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated isomorphic primitive summands in a matrix block give a single vertex. The empty list covers the zero algebra.",
+      "clause": "simple-vertex-classes",
+      "conclusion": "Passing to the simple tops of the projective covers identifies the representatives bijectively with the simple left module isomorphism classes.",
+      "definitions": "A nonzero idempotent is primitive if it has no decomposition into two nonzero orthogonal idempotents. The two corner elements implement isomorphism of the associated principal projective left modules.",
+      "dependencies": "The equivalence uses the projective cover correspondence for finite-dimensional algebras. The corner element equations realize mutual inverses by right multiplication on the left projectives.",
+      "hypotheses": "The preceding kernel and surjectivity conditions make the quotient rings finite-dimensional algebras, so every simple left module has a primitive principal projective cover.",
+      "nonvacuity": "The finite-dimensional algebra has finitely many simple classes and representatives exist. For the ground field there is one class, represented by its unit.",
+      "quantifiers": "The existential finite lists choose one representative from each primitive idempotent equivalence class, as enforced by unique coverage of every primitive idempotent.",
+      "scope_and_credit": "The registered manuscript states the standard simple-left-module description of the Gabriel quiver invoked in Question Six dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal source and target count loops. If the radical square equals the radical in the chosen corner, its arrow count is zero.",
+      "clause": "directed-arrow-multiplicities",
+      "conclusion": "For left modules the source projective is the left ideal generated by the source idempotent. Its first radical layer has multiplicity of the target simple measured by left multiplication by the target idempotent. Over the algebraically closed field this is the dimension of the stated corner quotient and equals the first Ext dimension in source-to-target order.",
+      "definitions": "The infimum of all coatom left ideals is the Jacobson radical. The two spans are the target–radical–source corner and the corresponding radical-square corner.",
+      "dependencies": "This identification uses the projective-cover description of first Ext, split simple endomorphism algebras over an algebraically closed field and inclusion of the radical-square corner.",
+      "hypotheses": "Finite dimensionality makes both corner dimensions finite, and the radical-square corner is contained in the radical corner.",
+      "nonvacuity": "For the ground field the radical is zero and the single ordered vertex pair has zero arrows. Both spans and their dimension difference are well defined.",
+      "quantifiers": "The arrow-count function takes an ordered pair of representative idempotents in one quotient and assigns a natural number.",
+      "scope_and_credit": "The corner calculations formalize the standard Gabriel arrow count specified in the frozen manuscript for Dramburg’s two quotient algebras.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement retains loops by testing equal indices and handles empty quivers through the same finite equivalence condition.",
+      "clause": "gabriel-quiver-isomorphism",
+      "conclusion": "Each ordered pair has the same multiplicity after transport by the vertex bijection, which is equivalent to isomorphism of the two finite Gabriel quivers.",
+      "definitions": "A quiver isomorphism consists of compatible bijections on vertices and arrows. Finite cardinalities of the arrow sets between ordered endpoints determine the existence of the compatible arrow bijections.",
+      "dependencies": "The equivalence needs the finite vertex and arrow cardinalities supplied by the quotient and the Gabriel quiver correspondence in the previous clauses.",
+      "hypotheses": "The premise remains the existence of an ungraded isomorphism of the original algebras along with their standard, locally finite gradings.",
+      "nonvacuity": "For coincident graded inputs and equal quotient presentations, identical representative lists and the identity on the index set realize the required witnesses.",
+      "quantifiers": "For each eligible pair of quotient presentations there exist representative lists and one bijection between their finite index sets, preserving the count for every ordered pair.",
+      "scope_and_credit": "This is the exact conclusion requested by Question Six dot Five. Question Six dot Six asks separately for a compatible bigrading under its own hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da7522fe736462b89aa2155033e28f1eec23fd76e2c3df51477abea28f0dad1b",
+  "repository": "lean4human/L4H-20261211-102352-37A1-GabrielQuiversOfGradedTruncations",
+  "reviewer_operation": "site-review-5ceaZ5DaoAVNMcF_UBWnu-wh_heWl3lLFIOQt-Bx_eA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version, page ten, states the complete problem in Question Six dot Five. The frozen manuscript preserves its common algebraically closed field, standard generation and homogeneous local finiteness, ungraded antecedent, both positive ideal square quotients, and Gabriel quiver conclusion. Definition One dot One and Remark Two dot One supply the integer grading and the quotient kernel identity. The surrounding text explicitly drops semiconnectedness. The finite quotient presentations, vertex classes, directed multiplicities and vertex bijection in the Lean target account for all the corresponding objects in the question. Dramburg’s split ideal question and the later compatible bigrading question have their own separate locators and conclusions.",
+  "source_digest": "e6b8b7d2877b7a40a16ee8c32aad7ae6d6804e59bc8397ed9aac907c723d2f0c",
+  "target_id": "proposition"
+}
